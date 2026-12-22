@@ -261,6 +261,7 @@ NAME = "Ada"
 _ = 100
 
 # Unicode identifiers are supported.
+## [annot] supports virtually all unicode (eg chinese, etc) EXCEPT emoji (no matter what position).
 
 π = 3.14159
 café = "Coffee"
@@ -279,6 +280,8 @@ café = "Coffee"
 # __debug__ = False     # SyntaxError
 
 # Python normalizes identifiers using Unicode NFKC.
+## [annot] Conceptually, it makes certain characters that have the same underlying meaning but different representations identical.
+### eg A and A (if they are different chars but essentially the same)
 
 K = 100
 K                       # => 100
