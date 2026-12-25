@@ -508,9 +508,36 @@ print("...")
 print()
 
 
-# flush=True requests immediate flushing of buffered output.
+# Python uses an output buffer to improve performance.
+# Instead of sending every piece of text individually to the operating
+# system, Python can temporarily store text in memory and send it in batches.
+#
+# Flushing empties the buffer by sending its contents to the destination.
+#
+# Normal interactive terminals use line buffering, meaning a newline (\n)
+# automatically triggers a flush.
 
+# ✅ Immediately visible because the default end="\n"
+# automatically triggers a flush in a line-buffered terminal.
+print("Starting...")
+
+# ✅ Immediately visible for the same reason.
+# flush=False is the default and allows automatic flushing.
+print("Starting...", flush=False)
+
+# ✅ Immediately visible because flush=True forces a flush.
+# The default newline would already trigger one in a terminal.
 print("Starting...", flush=True)
+
+# ❌ Usually not immediately visible.
+# end="" removes the newline that normally triggers a flush.
+# The text remains in the buffer until another flush occurs.
+print("Starting...", end="")
+
+# ✅ Immediately visible despite having no newline.
+# flush=True explicitly forces the buffer to empty,
+# including any previously buffered text.
+print("Starting...", end="", flush=True)
 
 
 # -----------------------------------------------------------------------------
@@ -548,6 +575,15 @@ ticket_price = 1250
 subtotal = 2500
 discount = 200
 total = subtotal - discount
+
+
+# A backslash (\) at the end of a line continues the statement on the next line.
+# The backslash must be the last character on the line.
+
+total = subtotal \
+    - discount
+
+total                       # => 2300
 
 
 # Parentheses allow expressions to continue across multiple lines.
